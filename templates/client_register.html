@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="POST" class="card">
+    <h2>Client Registration</h2>
+    <label>Name</label>
+    <input name="name" required>
+    <label>Email</label>
+    <input name="email" type="email" required>
+
+    <h3>Addresses (at least 1)</h3>
+    <div id="address-list">
+        <div class="row">
+            <input name="address_city[]" placeholder="City" required>
+            <input name="address_street[]" placeholder="Street name" required>
+            <input name="address_num[]" placeholder="Street number" required>
+        </div>
+    </div>
+    <button type="button" onclick="addAddress()">+ Add Address</button>
+
+    <h3>Credit Cards (at least 1)</h3>
+    <p class="hint">Billing index = address number in the list above (1-based).</p>
+    <div id="card-list">
+        <div class="row">
+            <input name="card_num[]" placeholder="Card Number" required>
+            <input name="card_billing_idx[]" placeholder="Billing Address Index (e.g. 1)" required>
+        </div>
+    </div>
+    <button type="button" onclick="addCard()">+ Add Card</button>
+
+    <button type="submit">Register Client</button>
+</form>
+
+<script>
+function addAddress() {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+        <input name="address_city[]" placeholder="City" required>
+        <input name="address_street[]" placeholder="Street name" required>
+        <input name="address_num[]" placeholder="Street number" required>
+    `;
+    document.getElementById("address-list").appendChild(row);
+}
+
+function addCard() {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+        <input name="card_num[]" placeholder="Card Number" required>
+        <input name="card_billing_idx[]" placeholder="Billing Address Index (e.g. 1)" required>
+    `;
+    document.getElementById("card-list").appendChild(row);
+}
+</script>
+{% endblock %}

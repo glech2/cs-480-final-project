@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Manager Dashboard</h2>
+
+<section class="grid-two">
+    <form method="POST" action="{{ url_for('manager_add_hotel') }}" class="card">
+        <h3>Add Hotel</h3>
+        <input name="hotel_id" type="number" placeholder="Hotel ID" required>
+        <input name="name" placeholder="Hotel Name" required>
+        <input name="city" placeholder="City" required>
+        <input name="street" placeholder="Street name" required>
+        <input name="addr_num" placeholder="Street number" required>
+        <button type="submit">Add Hotel</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('manager_update_hotel') }}" class="card">
+        <h3>Update Hotel</h3>
+        <input name="hotel_id" type="number" placeholder="Hotel ID" required>
+        <input name="name" placeholder="New Hotel Name" required>
+        <input name="city" placeholder="New City" required>
+        <input name="street" placeholder="New Street name" required>
+        <input name="addr_num" placeholder="New Street number" required>
+        <button type="submit">Update Hotel</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('manager_delete_hotel') }}" class="card">
+        <h3>Delete Hotel</h3>
+        <input name="hotel_id" type="number" placeholder="Hotel ID" required>
+        <button type="submit">Delete Hotel</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('manager_add_room') }}" class="card">
+        <h3>Add Room</h3>
+        <input name="hotel_id" type="number" placeholder="Hotel ID" required>
+        <input name="room_num" type="number" placeholder="Room Number" required>
+        <input name="num_windw" type="number" placeholder="Windows" required>
+        <input name="year_ren" type="number" placeholder="Year Renovated" required>
+        <input name="type_access" placeholder="Access (elevator/stairs)" required>
+        <button type="submit">Add Room</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('manager_delete_room') }}" class="card">
+        <h3>Delete Room</h3>
+        <input name="hotel_id" type="number" placeholder="Hotel ID" required>
+        <input name="room_num" type="number" placeholder="Room Number" required>
+        <button type="submit">Delete Room</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('manager_delete_client') }}" class="card">
+        <h3>Delete Client</h3>
+        <input name="client_id" type="number" placeholder="Client ID" required>
+        <button type="submit">Delete Client</button>
+    </form>
+</section>
+
+<section class="card">
+    <h3>Reports</h3>
+    <div class="reports">
+        <form method="POST" action="{{ url_for('manager_report_top_k') }}">
+            <label>Top-K Clients</label>
+            <input name="k" type="number" min="1" value="3" required>
+            <button type="submit">Run</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('manager_report_rooms_bookings') }}">
+            <label>All Rooms + Booking Count</label>
+            <button type="submit">Run</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('manager_report_hotel_stats') }}">
+            <label>Hotel Booking + Avg Rating</label>
+            <button type="submit">Run</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('manager_report_city_clients') }}">
+            <label>Clients in C1 who booked in C2</label>
+            <input name="c1" placeholder="C1 city" required>
+            <input name="c2" placeholder="C2 city" required>
+            <button type="submit">Run</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('manager_report_problematic_chicago') }}">
+            <label>Problematic Chicago Hotels</label>
+            <button type="submit">Run</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('manager_report_client_spend') }}">
+            <label>Total spent per client</label>
+            <button type="submit">Run</button>
+        </form>
+    </div>
+</section>
+
+{% if report %}
+<section class="card">
+    <h3>{{ report.title }}</h3>
+    <table>
+        <thead>
+            <tr>
+                {% for h in report.headers %}
+                    <th>{{ h }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in report.rows %}
+                <tr>
+                    {% for col in row %}
+                        <td>{{ col }}</td>
+                    {% endfor %}
+                </tr>
+            {% else %}
+                <tr><td colspan="{{ report.headers|length }}">No rows found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endif %}
+
+<section class="grid-two">
+    <div class="card">
+        <h3>Current Hotels</h3>
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>City</th><th>Street</th><th>No.</th></tr></thead>
+            <tbody>
+                {% for h in hotels %}
+                <tr>
+                    <td>{{ h[0] }}</td><td>{{ h[1] }}</td><td>{{ h[2] }}</td><td>{{ h[3] }}</td><td>{{ h[4] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Current Rooms</h3>
+        <table>
+            <thead><tr><th>Hotel</th><th>Room</th><th>Windows</th><th>Year</th><th>Access</th></tr></thead>
+            <tbody>
+                {% for r in rooms %}
+                <tr>
+                    <td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Client Dashboard</h2>
+
+<section class="card">
+    <h3>Profile</h3>
+    <p><strong>ID:</strong> {{ profile[0] }} | <strong>Email:</strong> {{ profile[2] }} (email is immutable by requirement)</p>
+</section>
+
+<section class="card">
+    <h3>Update Profile</h3>
+    <form method="POST" action="{{ url_for('client_update_profile') }}">
+        <label>Name</label>
+        <input name="name" value="{{ profile[1] }}" required>
+
+        <h4>Addresses</h4>
+        <div id="address-list">
+            {% for a in addresses %}
+            <div class="row">
+                <input name="address_city[]" value="{{ a[1] }}" required>
+                <input name="address_street[]" value="{{ a[2] }}" required>
+                <input name="address_num[]" value="{{ a[3] }}" required>
+            </div>
+            {% endfor %}
+        </div>
+        <button type="button" onclick="addAddress()">+ Add Address</button>
+
+        <h4>Cards</h4>
+        <p class="hint">For billing index, use the address position in your form (1, 2, 3...).</p>
+        <div id="card-list">
+            {% for c in cards %}
+            <div class="row">
+                <input name="card_num[]" value="{{ c[0] }}" required>
+                <input name="card_billing_idx[]" value="1" required>
+            </div>
+            {% endfor %}
+        </div>
+        <button type="button" onclick="addCard()">+ Add Card</button>
+        <button type="submit">Save Profile</button>
+    </form>
+</section>
+
+<section class="grid-two">
+    <form method="POST" action="{{ url_for('client_search_rooms') }}" class="card">
+        <h3>Search Available Rooms</h3>
+        <input type="date" name="start_dt" required>
+        <input type="date" name="end_dt" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('client_manual_book') }}" class="card">
+        <h3>Manual Booking</h3>
+        <input name="hotel_id" type="number" placeholder="Hotel ID" required>
+        <input name="room_num" type="number" placeholder="Room Number" required>
+        <input type="date" name="start_dt" required>
+        <input type="date" name="end_dt" required>
+        <input name="day_price" type="number" step="0.01" placeholder="Day price" required>
+        <button type="submit">Book Room</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('client_auto_book') }}" class="card">
+        <h3>Automatic Booking</h3>
+        <input name="hotel_id" type="number" placeholder="Desired Hotel ID" required>
+        <input type="date" name="start_dt" required>
+        <input type="date" name="end_dt" required>
+        <input name="day_price" type="number" step="0.01" placeholder="Day price" required>
+        <button type="submit">Auto Book</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('client_submit_review') }}" class="card">
+        <h3>Submit Review</h3>
+        <input name="hotel_id" type="number" placeholder="Hotel ID" required>
+        <input name="rating" type="number" min="0" max="10" placeholder="Rating 0-10" required>
+        <textarea name="message" placeholder="Review message"></textarea>
+        <button type="submit">Submit Review</button>
+    </form>
+</section>
+
+{% if search_rows is defined %}
+<section class="card">
+    <h3>Available Rooms: {{ search_start }} to {{ search_end }}</h3>
+    <table>
+        <thead><tr><th>Hotel</th><th>Hotel ID</th><th>Room Number</th></tr></thead>
+        <tbody>
+            {% for row in search_rows %}
+            <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+            {% else %}
+            <tr><td colspan="3">No available rooms found for this range.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endif %}
+
+{% if auto_suggestions is defined %}
+<section class="card">
+    <h3>Alternative Hotels with Availability</h3>
+    <table>
+        <thead><tr><th>Hotel ID</th><th>Hotel Name</th></tr></thead>
+        <tbody>
+            {% for s in auto_suggestions %}
+            <tr><td>{{ s[0] }}</td><td>{{ s[1] }}</td></tr>
+            {% else %}
+            <tr><td colspan="2">No alternatives available for this range.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endif %}
+
+<section class="card">
+    <h3>My Bookings</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th><th>Hotel</th><th>Hotel ID</th><th>Room</th><th>Start</th><th>End</th><th>Day Price</th><th>Total Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b[0] }}</td><td>{{ b[1] }}</td><td>{{ b[2] }}</td><td>{{ b[3] }}</td>
+                <td>{{ b[4] }}</td><td>{{ b[5] }}</td><td>{{ b[6] }}</td><td>{{ b[7] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8">No bookings yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<script>
+function addAddress() {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+        <input name="address_city[]" placeholder="City" required>
+        <input name="address_street[]" placeholder="Street name" required>
+        <input name="address_num[]" placeholder="Street number" required>
+    `;
+    document.getElementById("address-list").appendChild(row);
+}
+
+function addCard() {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+        <input name="card_num[]" placeholder="Card Number" required>
+        <input name="card_billing_idx[]" placeholder="Billing Address Index (e.g. 1)" required>
+    `;
+    document.getElementById("card-list").appendChild(row);
+}
+</script>
+{% endblock %}

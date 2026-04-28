@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid-two">
+    <form method="POST" class="card">
+        <h2>Manager Login</h2>
+        <input type="hidden" name="role" value="manager">
+        <label>SSN</label>
+        <input name="ssn" required>
+        <button type="submit">Login as Manager</button>
+    </form>
+
+    <form method="POST" class="card">
+        <h2>Client Login</h2>
+        <input type="hidden" name="role" value="client">
+        <label>Email</label>
+        <input name="email" type="email" required>
+        <button type="submit">Login as Client</button>
+    </form>
+</section>
+{% endblock %}
