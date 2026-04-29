@@ -7,7 +7,7 @@ def get_db():
     return psycopg2.connect(
         dbname="480-Final-Project",
         user="postgres",
-        password="gdGels2004!",
+        password="Revlonbah!23",
         host="localhost",
         port="5432"
     )
