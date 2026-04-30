@@ -63,14 +63,14 @@ input, textarea, button {
 }
 
 button {
-  background: #1d4ed8;
+  background: #6325ff;
   color: #fff;
   border: none;
   cursor: pointer;
 }
 
 button:hover {
-  background: #1e40af;
+  background: #8b62f3;
 }
 
 table {
