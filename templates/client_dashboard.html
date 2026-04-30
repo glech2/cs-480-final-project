@@ -17,9 +17,9 @@
         <div id="address-list">
             {% for a in addresses %}
             <div class="row">
-                <input name="address_city[]" value="{{ a[1] }}" required>
-                <input name="address_street[]" value="{{ a[2] }}" required>
-                <input name="address_num[]" value="{{ a[3] }}" required>
+                <input name="address_city[]" value="{{ a[0] }}" required>
+                <input name="address_street[]" value="{{ a[1] }}" required>
+                <input name="address_num[]" value="{{ a[2] }}" required>
             </div>
             {% endfor %}
         </div>
